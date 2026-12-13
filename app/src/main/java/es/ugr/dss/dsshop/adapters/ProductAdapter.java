@@ -1,4 +1,4 @@
-package es.ugr.dss.dsshop.models;
+package es.ugr.dss.dsshop.adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Locale;
 
 import es.ugr.dss.dsshop.R;
+import es.ugr.dss.dsshop.models.Product;
 
 // Administra la lista de productos
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {

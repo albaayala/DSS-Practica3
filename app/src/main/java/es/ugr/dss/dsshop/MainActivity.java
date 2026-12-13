@@ -27,18 +27,16 @@ package es.ugr.dss.dsshop;
 
 import android.os.Bundle;
 import android.widget.Toast;
-import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
-import java.util.Locale;
 
 import es.ugr.dss.dsshop.api.ApiClient;
 import es.ugr.dss.dsshop.models.Product;
-import es.ugr.dss.dsshop.models.ProductAdapter;
+import es.ugr.dss.dsshop.adapters.ProductAdapter;
 
 import retrofit2.Call;
 import retrofit2.Callback;
