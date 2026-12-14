@@ -14,6 +14,12 @@
         android:padding="10dp"
         android:textColor="#000000" />
 
+    <Button
+        android:id="@+id/btnOpenCart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ver carrito" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerProducts"
         android:layout_width="match_parent"

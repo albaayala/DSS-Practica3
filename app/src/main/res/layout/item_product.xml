@@ -25,4 +25,10 @@
         android:layout_marginTop="8dp"
         android:textColor="#444444" />
 
+    <Button
+        android:id="@+id/btnAddToCart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Añadir al carrito"
+        android:layout_marginTop="8dp" />
 </LinearLayout>
