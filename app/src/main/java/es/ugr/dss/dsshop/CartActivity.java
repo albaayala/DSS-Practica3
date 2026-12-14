@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -27,6 +28,25 @@ public class CartActivity extends AppCompatActivity {
         recyclerCart = findViewById(R.id.recyclerCart);
         txtCartTotal = findViewById(R.id.txtCartTotal);
         Button btnClearCart = findViewById(R.id.btnClearCart);
+
+        Button btnCheckout = findViewById(R.id.btnCheckout);
+
+        btnCheckout.setOnClickListener(v -> {
+
+            if (CartManager.getInstance().getCartSize() == 0) {
+
+                Toast.makeText(this,
+                        "El carrito está vacío",
+                        Toast.LENGTH_SHORT).show();
+
+            } else {
+
+                Intent intent = new Intent(CartActivity.this,
+                        CheckoutActivity.class);
+
+                startActivity(intent);
+            }
+        });
 
         recyclerCart.setLayoutManager(new LinearLayoutManager(this));
 

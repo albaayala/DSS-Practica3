@@ -20,6 +20,11 @@
             android:name=".CartActivity"
             android:exported="false" />
 
+        <!-- Pantalla checkout -->
+        <activity
+            android:name=".CheckoutActivity"
+            android:exported="false" />
+
         <!-- Pantalla principal -->
         <activity
             android:name=".MainActivity"
