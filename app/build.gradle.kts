@@ -36,6 +36,9 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
+    // se añade dependica para el mapa
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
+
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)

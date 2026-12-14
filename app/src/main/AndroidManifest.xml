@@ -3,6 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- permisos del usuraio para tomar la ubicación actual -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="true"
@@ -23,6 +26,11 @@
         <!-- Pantalla checkout -->
         <activity
             android:name=".CheckoutActivity"
+            android:exported="false" />
+
+        <!-- Pantalla mapa -->
+        <activity
+            android:name=".MapActivity"
             android:exported="false" />
 
         <!-- Pantalla principal -->
