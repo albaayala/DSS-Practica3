@@ -56,6 +56,12 @@ public class MainActivity extends AppCompatActivity {
         cargarProductos();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        cargarProductos();
+    }
+
     private void cargarProductos() {
         ApiClient.getProductApi().getProducts().enqueue(new Callback<List<Product>>() {
 

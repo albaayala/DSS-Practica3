@@ -24,8 +24,7 @@
         android:id="@+id/btnOpenMap"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Ver mapa"
-        android:layout_margin="16dp" />
+        android:text="Ver mapa" />
 
     <Button
         android:id="@+id/btnOpenAdmin"
