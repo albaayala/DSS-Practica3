@@ -27,12 +27,21 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        Button btnOpenAdmin = findViewById(R.id.btnOpenAdmin);
+
+        btnOpenAdmin.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, AdminLoginActivity.class);
+            startActivity(intent);
+        });
+
         Button btnOpenMap = findViewById(R.id.btnOpenMap);
 
         btnOpenMap.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, MapActivity.class);
             startActivity(intent);
         });
+
+
 
         recyclerProducts = findViewById(R.id.recyclerProducts);
         recyclerProducts.setLayoutManager(new LinearLayoutManager(this));

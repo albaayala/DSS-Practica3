@@ -33,6 +33,16 @@
             android:name=".MapActivity"
             android:exported="false" />
 
+        <!-- Pantalla login -->
+        <activity
+            android:name=".AdminLoginActivity"
+            android:exported="false" />
+
+        <!-- Pantalla administracion de productos-->
+        <activity
+            android:name=".AdminProductsActivity"
+            android:exported="false" />
+
         <!-- Pantalla principal -->
         <activity
             android:name=".MainActivity"

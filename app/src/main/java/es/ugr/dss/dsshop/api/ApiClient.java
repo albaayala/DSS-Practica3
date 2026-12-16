@@ -32,4 +32,7 @@ public class ApiClient {
         return ROUTING_RETROFIT.create(RoutingApi.class);
     }
 
+    public static AdminApi getAdminApi() {
+        return retrofit.create(AdminApi.class);
+    }
 }
