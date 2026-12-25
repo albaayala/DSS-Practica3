@@ -2,12 +2,13 @@ package es.ugr.dss.dsshop;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.List;
 
@@ -27,30 +28,29 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        Button btnOpenAdmin = findViewById(R.id.btnOpenAdmin);
-
-        btnOpenAdmin.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, AdminLoginActivity.class);
-            startActivity(intent);
-        });
-
-        Button btnOpenMap = findViewById(R.id.btnOpenMap);
-
-        btnOpenMap.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, MapActivity.class);
-            startActivity(intent);
-        });
-
-
-
         recyclerProducts = findViewById(R.id.recyclerProducts);
         recyclerProducts.setLayoutManager(new LinearLayoutManager(this));
 
-        Button btnOpenCart = findViewById(R.id.btnOpenCart);
+        BottomNavigationView bottomNavigation = findViewById(R.id.bottomNavigation);
+        bottomNavigation.setSelectedItemId(R.id.nav_home);
 
-        btnOpenCart.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, CartActivity.class);
-            startActivity(intent);
+        bottomNavigation.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.nav_home) {
+                return true;
+            } else if (id == R.id.nav_cart) {
+                startActivity(new Intent(MainActivity.this, CartActivity.class));
+                return true;
+            } else if (id == R.id.nav_map) {
+                startActivity(new Intent(MainActivity.this, MapActivity.class));
+                return true;
+            } else if (id == R.id.nav_admin) {
+                startActivity(new Intent(MainActivity.this, AdminLoginActivity.class));
+                return true;
+            }
+
+            return false;
         });
 
         cargarProductos();
@@ -60,36 +60,47 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         cargarProductos();
+        actualizarBadgeCarrito();
+    }
+
+    private void actualizarBadgeCarrito() {
+        BottomNavigationView bottomNavigation = findViewById(R.id.bottomNavigation);
+
+        int cantidad = es.ugr.dss.dsshop.cart.CartManager
+                .getInstance().getCartSize();
+
+        com.google.android.material.badge.BadgeDrawable badge =
+                bottomNavigation.getOrCreateBadge(R.id.nav_cart);
+
+        if (cantidad > 0) {
+            badge.setVisible(true);
+            badge.setNumber(cantidad);
+        } else {
+            badge.clearNumber();
+            badge.setVisible(false);
+        }
     }
 
     private void cargarProductos() {
         ApiClient.getProductApi().getProducts().enqueue(new Callback<List<Product>>() {
-
             @Override
             public void onResponse(Call<List<Product>> call, Response<List<Product>> response) {
-
                 if (response.isSuccessful() && response.body() != null) {
                     List<Product> productos = response.body();
-
-                    ProductAdapter productAdapter = new ProductAdapter(productos);
+                    ProductAdapter productAdapter = new ProductAdapter(productos, MainActivity.this::actualizarBadgeCarrito);
                     recyclerProducts.setAdapter(productAdapter);
-
                 } else {
-                    Toast.makeText(
-                            MainActivity.this,
+                    Toast.makeText(MainActivity.this,
                             "Error HTTP: " + response.code(),
-                            Toast.LENGTH_LONG
-                    ).show();
+                            Toast.LENGTH_LONG).show();
                 }
             }
 
             @Override
             public void onFailure(Call<List<Product>> call, Throwable t) {
-                Toast.makeText(
-                        MainActivity.this,
+                Toast.makeText(MainActivity.this,
                         "Error de conexión: " + t.getMessage(),
-                        Toast.LENGTH_LONG
-                ).show();
+                        Toast.LENGTH_LONG).show();
             }
         });
     }

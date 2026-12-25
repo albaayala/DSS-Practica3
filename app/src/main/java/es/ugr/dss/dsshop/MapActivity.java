@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.Manifest;
 import android.graphics.drawable.Drawable;
 import android.content.pm.PackageManager;
+import android.content.Intent;
 import android.location.Location;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -37,6 +38,8 @@ import retrofit2.Response;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonArray;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
 
 public class MapActivity extends AppCompatActivity {
     private MapView mapView;
@@ -52,6 +55,36 @@ public class MapActivity extends AppCompatActivity {
         Configuration.getInstance().setUserAgentValue(getPackageName());
 
         setContentView(R.layout.activity_map);
+
+        BottomNavigationView bottomNavigation =
+                findViewById(R.id.bottomNavigation);
+
+        bottomNavigation.setSelectedItemId(R.id.nav_map);
+
+        bottomNavigation.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.nav_home) {
+                startActivity(new Intent(MapActivity.this, MainActivity.class));
+                finish();
+                return true;
+
+            } else if (id == R.id.nav_cart) {
+                startActivity(new Intent(MapActivity.this, CartActivity.class));
+                finish();
+                return true;
+
+            } else if (id == R.id.nav_map) {
+                return true;
+
+            } else if (id == R.id.nav_admin) {
+                startActivity(new Intent(MapActivity.this, AdminLoginActivity.class));
+                finish();
+                return true;
+            }
+
+            return false;
+        });
 
         mapView = findViewById(R.id.mapView);
 

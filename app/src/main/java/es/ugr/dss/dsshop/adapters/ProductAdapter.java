@@ -20,9 +20,11 @@ import es.ugr.dss.dsshop.models.Product;
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
 
     private final List<Product> productList;
+    private final Runnable onCartUpdated;
 
-    public ProductAdapter(List<Product> productList) {
+    public ProductAdapter(List<Product> productList, Runnable onCartUpdated) {
         this.productList = productList;
+        this.onCartUpdated = onCartUpdated;
     }
 
     @NonNull
@@ -44,7 +46,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
 
         holder.btnAddToCart.setOnClickListener(v -> {
             CartManager.getInstance().addProduct(product);
-
+            onCartUpdated.run();
             Toast.makeText(
                     v.getContext(),
                     product.getName() + " añadido al carrito",

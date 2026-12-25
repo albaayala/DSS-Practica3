@@ -25,6 +25,30 @@ public class CartActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_cart);
 
+        com.google.android.material.bottomnavigation.BottomNavigationView bottomNavigation =
+                findViewById(R.id.bottomNavigation);
+
+        bottomNavigation.setSelectedItemId(R.id.nav_cart);
+
+        bottomNavigation.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.nav_home) {
+                finish();
+                return true;
+            } else if (id == R.id.nav_cart) {
+                return true;
+            } else if (id == R.id.nav_map) {
+                startActivity(new Intent(CartActivity.this, MapActivity.class));
+                return true;
+            } else if (id == R.id.nav_admin) {
+                startActivity(new Intent(CartActivity.this, AdminLoginActivity.class));
+                return true;
+            }
+
+            return false;
+        });
+
         recyclerCart = findViewById(R.id.recyclerCart);
         txtCartTotal = findViewById(R.id.txtCartTotal);
         Button btnClearCart = findViewById(R.id.btnClearCart);
@@ -51,12 +75,32 @@ public class CartActivity extends AppCompatActivity {
         recyclerCart.setLayoutManager(new LinearLayoutManager(this));
 
         actualizarCarrito();
+        actualizarBadgeCarrito();
 
         btnClearCart.setOnClickListener(v -> {
             CartManager.getInstance().clearCart();
             actualizarCarrito();
+            actualizarBadgeCarrito();
             Toast.makeText(this, "Carrito vaciado", Toast.LENGTH_SHORT).show();
         });
+    }
+
+    private void actualizarBadgeCarrito() {
+        com.google.android.material.bottomnavigation.BottomNavigationView bottomNavigation =
+                findViewById(R.id.bottomNavigation);
+
+        int cantidad = CartManager.getInstance().getCartSize();
+
+        com.google.android.material.badge.BadgeDrawable badge =
+                bottomNavigation.getOrCreateBadge(R.id.nav_cart);
+
+        if (cantidad > 0) {
+            badge.setVisible(true);
+            badge.setNumber(cantidad);
+        } else {
+            badge.clearNumber();
+            badge.setVisible(false);
+        }
     }
 
     private void actualizarCarrito() {
@@ -65,6 +109,7 @@ public class CartActivity extends AppCompatActivity {
                 product -> {
                     CartManager.getInstance().removeProduct(product);
                     actualizarCarrito();
+                    actualizarBadgeCarrito();
                 }
         );
 
